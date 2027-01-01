@@ -1,0 +1,8 @@
+Create ONE vertical 3:4 image that looks like a genuine early-2000s PS2 open-world gameplay screenshot, inspired by GTA: San Andreas.
+SCENE: {scene}
+{reference}CAMERA: {camera}
+RENDERING: Build the whole scene with low-to-medium polygon 3D models, angular silhouettes, simplified slightly blurry textures, subtle pixelation and retro game shadows. Paint small details into diffuse textures. Use broad shading across faces, simple contact patches and stepped edges on diagonals. Reduce distant detail in layers while keeping the near action clear.
+LIGHT: {light} {weather}
+SIGNAL: {capture}
+FRAME: {overlay} Use one uninterrupted edge-to-edge view and original in-world assets.
+{constraints}AVOID: Photorealism, modern AAA graphics, cinematic lighting, posters, illustration styles, 2D pixel art, glossy ray tracing, photographic bokeh, split panels and title graphics.

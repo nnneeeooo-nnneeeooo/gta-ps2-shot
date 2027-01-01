@@ -1,0 +1,5 @@
+{"example":"night-market","light":"night","weather":"after-rain","overlay":"map"}
+{"example":"wash-cycle","light":"interior"}
+{"scene":"Exactly two yellow taxis under a concrete footbridge outside the airport.","camera":"overhead","weather":"after-rain","light":"blue-hour","exclude":"Pedestrians or additional vehicles"}
+{"scene":"Two commuters at a ticket gate beside the station sign.","reference":"scene-style","sign":"南京復興","keep":"Same people in the same left-to-right order"}
+{"scene":"An empty harbor road beside a fishing boat at sunrise.","classic":true}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GTA PS2 Shot"
+  short_description: "Turn a scene into one portrait PS2-style gameplay shot"
+  default_prompt: "Use $gta-ps2-shot to create a 3:4 gameplay still of a teal coupe waiting for a plane to cross a coastal road at sunset."

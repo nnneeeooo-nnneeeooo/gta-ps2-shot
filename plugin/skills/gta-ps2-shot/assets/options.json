@@ -1,0 +1,47 @@
+{
+  "cameras": {
+    "auto": "Keep the stated or supplied viewpoint. Otherwise choose a playable eye-level angle with an open path through the middle distance. Do not invent a player avatar.",
+    "follow": "Place a steady third-person camera a few steps behind the walking subject, slightly above shoulder height. Keep the whole figure low in frame, feet grounded and the route visible beyond.",
+    "chase": "Use a centered third-person driving camera slightly above and behind the vehicle. Keep its full silhouette and tire contact low in frame, the lane readable up to the next bend and the horizon level.",
+    "first-person": "Use the stated observer's eye position. Let foreground edges establish scale without blocking the view. Do not add a third-person avatar or fabricate a steering wheel.",
+    "fixed": "Use a stationary in-world camera at the stated vantage point. Let the action cross the frame without adding a player character.",
+    "portrait": "Frame the subject at conversational distance from a slight three-quarter angle. Show the hands and the immediate task when visible. Use broad cheek planes, painted eyes, solid hair clumps and simple bent finger shapes. Keep the setting in focus.",
+    "passenger": "Look across the cabin from the passenger seat. Use the near dashboard and window frame for depth. Keep the driver, steering wheel and road on their correct sides. Do not add another passenger.",
+    "overhead": "Look diagonally down from a reachable elevated position. Keep vertical scale, contact shadows and readable paths below. Avoid an orthographic map or a miniature tilt-shift effect."
+  },
+  "overlays": {
+    "off": "No HUD, menus, captions, watermarks or decorative logos.",
+    "map": "Add only a small circular street radar in the lower left, inset from the edges. Draw simple roads consistent with the scene and one player arrow. No other HUD, numbers, captions or watermarks.",
+    "on": "Place a small original street radar at bottom left and one short health bar at top right, inset from the edges. Keep the subject clear. No captions, counters or watermarks.",
+    "full": "Add a compact original console HUD. Align a circular radar with nearby streets at lower left. Group a small clock, one health bar and a green cash counter at upper right. Use blocky numerals and even safe margins. No central text, menus or watermarks."
+  },
+  "lights": {
+    "scene": "Respect the local time and color of the scene. Default to warm, slightly saturated lighting where unspecified. Keep cool scenes cool and confine warm accents to practical sources.",
+    "dawn": "Use apricot light across upper surfaces, muted blue shadow planes and pale washed-out distance.",
+    "noon": "Use high sun, a dry pale sky gradient, short dark contact shapes and faded top-facing colors. Keep bright areas flat.",
+    "sunset": "Use a warm amber wash, peach sky fading to ochre, longer simple shadows and a slightly dusty horizon. Keep detail in the shaded side of the subject.",
+    "blue-hour": "Use cool indigo ambient light and a narrow band of pale sky. Keep amber points of light small and local.",
+    "night": "Use dark navy ambient light with distinct pools of sodium orange and flat illuminated windows. Draw pin lights with small translucent sprites. Keep shadow geometry visible.",
+    "interior": "Use flat fluorescent ceiling light and painted patches of occlusion under furniture. Keep the room corners readable. Avoid studio rim lighting."
+  },
+  "weather": {
+    "scene": "Keep the stated weather and visibility.",
+    "clear": "Use dry surfaces and gently desaturated distance. Keep the foreground clear.",
+    "rain": "Use sparse straight rain streaks and short, broken patches of reflected color on wet ground. Avoid mirror reflections.",
+    "after-rain": "The rain has stopped. Show dark road patches, small puddles and a few blunt reflections. No falling rain.",
+    "fog": "Let the farthest structures disappear into the sky color. Keep one readable middle layer, with crisp foreground silhouettes.",
+    "dust": "Use a tan distance veil and low, flat dust sprites near movement. Avoid cinematic light shafts."
+  },
+  "captures": {
+    "clean": "Use a clean game feed with a hint of texture filtering. No scanline overlay, video noise or artificial pixel grid.",
+    "composite": "Simulate a lightly softened composite-video feed with tiny color bleed along bright edges and a trace of interlace on movement. Keep silhouettes distinct. No screen frame.",
+    "crt": "Use subtle horizontal line variation and faint phosphor softness on bright colors. Keep the image full-bleed. No monitor casing, strong moire or curved black borders."
+  },
+  "references": {
+    "none": "",
+    "restyle": "Use image 1 for the entire scene. Retain identities, object counts, pose, clothing, viewpoint and left-right relationships except for explicit changes. Rebuild foreground and background in the same geometry. Extend edges to fit rather than stretching.",
+    "identity": "Use image 1 for the subject's identity, complexion, hair silhouette, body proportions, clothing and accessories. Put that subject in the described new setting. Do not import the source background or an extra copy of the subject.",
+    "scene-style": "Use image 1 for content, framing, pose, clothing and spatial layout. Use image 2 only for polygon density, texture treatment, light and palette. Do not import people, lettering, UI or landmarks from image 2.",
+    "subject-scene": "Use image 1 for the subject's identity and clothing. Place the subject into image 2, taking its setting, perspective, scale, pose and light. Replace the intended subject once. Retain bystanders, avoid duplicate figures and match the contact shadows."
+  }
+}

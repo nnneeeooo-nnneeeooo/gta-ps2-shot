@@ -1,0 +1,152 @@
+{
+  "short-final": {
+    "title": "跑道外的海岸公路",
+    "scene": "A boxy teal 1990s two-door coupe with rectangular red tail lamps and silver rims slows on a two-lane coastal road beside an island airport at sunset. A white twin-engine passenger jet with a coral tail, landing gear extended, flies low from left to right across the road on short final, its entire side profile clear against the apricot sky. A chain-link airport fence runs along the right, with a striped approach light gantry behind it. Sparse crooked palms and a strip of turquoise sea sit on the left. Faded yellow lines lead from the car toward the bend.",
+    "camera": "chase",
+    "en": "Short final"
+  },
+  "last-ferry": {
+    "title": "渡輪靠岸",
+    "scene": "An adult courier in a faded orange windbreaker walks down the painted vehicle lane to a just-docked ferry. A deckhand pulls a rope across the ramp. Flat green hills fade behind the harbor in warm morning mist.",
+    "camera": "follow",
+    "en": "Last ferry"
+  },
+  "night-market": {
+    "title": "雨後的夜市巷口",
+    "scene": "At a Taiwanese night market after rain, an adult rider in a sea-green windbreaker and ivory open-face helmet turns a boxy white scooter into a narrow lane. A row of red lanterns hangs from striped awnings at upper left. On the right a vendor stands behind a stainless-steel noodle cart beside red plastic stools. Old tiled apartment fronts, window grilles and a tangle of cables recede into the dark blue street. The scooter's rectangular tail light leaves a short red patch on the asphalt. Keep both wheels on the road. No legible shop text.",
+    "camera": "chase",
+    "en": "Night market"
+  },
+  "last-bus": {
+    "title": "末班公車駛入隧道",
+    "scene": "From the driver's seat of an old city bus, a squared-off dashboard edges the bottom of the frame. A row of amber lamps recedes along a concrete tunnel. The only traffic ahead is a small cream van changing lanes.",
+    "camera": "first-person",
+    "en": "Tunnel run"
+  },
+  "empty-court": {
+    "title": "午後的空球場",
+    "scene": "An empty rooftop basketball court seen from the top of a concrete stairwell in late afternoon. One worn orange ball rolls toward a bent chain-link gate. No people or vehicles. A faded peach apartment block fills the far side of the court.",
+    "camera": "fixed",
+    "en": "Empty court"
+  },
+  "switchback": {
+    "title": "雪山髮夾彎",
+    "scene": "A mustard-yellow pickup rounds a switchback in light snow at blue hour. Small amber lights on the guardrail punctuate a cold blue valley. Angular fir trees disappear into pale mountain fog.",
+    "camera": "chase",
+    "en": "Switchback"
+  },
+  "wash-cycle": {
+    "title": "洗衣店的最後一枚硬幣",
+    "en": "Last token",
+    "camera": "portrait",
+    "scene": "Inside a small neighborhood laundromat an adult woman with a short black bob, silver hoop earrings, a faded orange work jacket and midnight-blue trousers leans toward a mint-green dryer. Her right hand is about to feed one coin into the slot. A ginger cat sits on a stack of folded blue towels in a yellow plastic laundry basket below her elbow. A row of chunky circular chrome dryer doors fills the back wall. Worn cream floor tiles and a rectangular window opening to a quiet street. Her face, the coin and the cat form a clear triangle. No lettering."
+  },
+  "gate-change": {
+    "title": "轉錯彎的行李車",
+    "en": "Wrong turn",
+    "camera": "chase",
+    "scene": "A yellow airport tug towing two blue luggage carts follows a painted turn beside a parked twinjet. One ground worker in a lime vest signals beside an orange cone. The wing stays above the service lane."
+  },
+  "taipei-bridge": {
+    "title": "天橋下的兩部計程車",
+    "en": "Two taxis",
+    "camera": "overhead",
+    "scene": "Two yellow taxis wait nose to tail outside an airport perimeter wall. A roadside mirror, white stop markings and the edge of a pedestrian bridge establish the height. The road is otherwise empty. No people."
+  },
+  "red-chair": {
+    "title": "早餐店的紅椅子",
+    "en": "Breakfast shift",
+    "camera": "fixed",
+    "scene": "An adult shopkeeper sets a red plastic chair under a folding table. A pale green fan faces a flat griddle. Beyond the half-raised shutter, a delivery bicycle leans against a tiled column."
+  },
+  "last-train": {
+    "title": "末班車進站",
+    "en": "Last train",
+    "camera": "first-person",
+    "scene": "From just behind a yellow platform line, a silver commuter train approaches on the left. A blue vending machine and a row of square support columns lead toward a tunnel mouth."
+  },
+  "harbor-van": {
+    "title": "漁港旁的麵包車",
+    "en": "Harbor van",
+    "camera": "passenger",
+    "scene": "An adult driver wearing a faded denim jacket looks toward a moored blue fishing boat through the side window of a small delivery van. One hand rests on the steering wheel. A red parking permit hangs from the mirror."
+  },
+  "alley-catch": {
+    "title": "巷口接球",
+    "en": "Alley catch",
+    "camera": "follow",
+    "scene": "An adult in a purple track jacket jogs after a loose baseball rolling along a concrete alley. A small dog watches from behind a mesh gate. Green window shades cast flat bands across the wall."
+  },
+  "pier": {
+    "title": "海邊的摩天輪",
+    "en": "End of the pier",
+    "camera": "chase",
+    "scene": "A maroon hatchback crawls toward a faded Ferris wheel on a seaside pier. Wooden boards lead to the amusement stalls. A low white railing separates the right lane from the water."
+  },
+  "payphone": {
+    "title": "加油站公用電話",
+    "en": "One last call",
+    "camera": "portrait",
+    "scene": "An adult mechanic in blue coveralls holds a red phone receiver to his left ear beside a coin-operated payphone. A cream pickup waits by a square fuel pump. The coiled cord and canopy posts frame the view."
+  },
+  "ridge": {
+    "title": "山路上的巴士站",
+    "en": "Ridge stop",
+    "camera": "fixed",
+    "scene": "An empty concrete bus shelter on a mountain switchback. A red umbrella rests on the bench. Two power pylons mark the next ridge. No people or traffic."
+  },
+  "breakwater": {
+    "title": "消波塊上的釣客",
+    "en": "Breakwater",
+    "camera": "follow",
+    "scene": "An adult angler carries a blue bucket down the top of a breakwater. A fishing rod angles up beside the right shoulder. Blocky concrete wave breakers and a white lighthouse mark the end of the path."
+  },
+  "radio": {
+    "title": "唱片行試聽室",
+    "en": "Listening booth",
+    "camera": "portrait",
+    "scene": "An adult wearing an olive shirt lifts one headphone cup off her ear in a neighborhood record shop. Square record sleeves line the rear wall. A scratched silver deck sits below her hands."
+  },
+  "runway-bus": {
+    "title": "接駁車窗外",
+    "en": "Apron shuttle",
+    "camera": "first-person",
+    "scene": "From the side window of an airport shuttle, a narrow-body jet turns onto a yellow taxi line. A red safety rail crosses the very bottom of the view. Farther back, a squat terminal and three light poles establish scale."
+  },
+  "overpass": {
+    "title": "高架橋下的球場",
+    "en": "Underpass",
+    "camera": "overhead",
+    "scene": "A pair of adults in contrasting basketball jerseys play one-on-one under a highway flyover. One worn hoop, painted semicircle and striped bridge pillars define the court. A small orange ball is mid-bounce."
+  },
+  "garage": {
+    "title": "修車廠捲門",
+    "en": "Closing time",
+    "camera": "fixed",
+    "scene": "A small mechanic's garage with a half-open steel shutter. A blue sedan sits on a low lift. A single tire and a yellow toolbox rest on oil-stained concrete. No people."
+  },
+  "cab": {
+    "title": "深夜計程車",
+    "en": "Back seat",
+    "camera": "first-person",
+    "scene": "From the rear middle seat of a taxi, an adult driver looks straight ahead. A square fare meter glows beside the steering wheel. The empty front passenger seat frames the right edge and the road continues beneath an overpass."
+  },
+  "storm-drain": {
+    "title": "河堤下的單車道",
+    "en": "River path",
+    "camera": "chase",
+    "scene": "An adult on a green mountain bike follows a river path toward a broad concrete bridge. The front wheel tracks a faded white stripe. Two distant apartment slabs rise beyond the embankment."
+  },
+  "diner": {
+    "title": "差一格的夾娃娃機",
+    "en": "One more try",
+    "camera": "portrait",
+    "scene": "An adult in a red bowling shirt leans over a claw-machine joystick in a roadside diner. The metal claw grips the edge of a stuffed green frog. A patient friend waits behind the cabinet, hands in pockets."
+  },
+  "side-street": {
+    "title": "街口的修鞋攤",
+    "en": "Shoe repairs",
+    "camera": "auto",
+    "scene": "A small shoe-repair stall beneath a weathered arcade. An adult cobbler places one tan boot on a wooden last. A blue stool and a hanging row of keys frame the workbench."
+  }
+}

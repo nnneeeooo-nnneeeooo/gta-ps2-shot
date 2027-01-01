@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GTA PS2 Shot · Prompt Studio</title>
+<style>
+:root{color-scheme:dark;--base:#101214;--panel:#1a1e20;--soft:#a5b1b1;--ink:#f2f1e9;--edge:#333b3d;--hot:#ffac69;--mint:#99e4cf;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.5 system-ui,"Noto Sans TC",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button{background:transparent;border:1px solid var(--edge);border-radius:6px;padding:8px 14px;font-weight:650}
+button:hover,summary:hover{color:var(--hot);border-color:var(--hot)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.wrap{max-width:1190px;margin:auto;padding:0 38px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:21px 0 18px;border-bottom:1px solid var(--edge)}
+h1{font:italic 950 clamp(21px,3vw,32px)/1 sans-serif;letter-spacing:-1.3px;margin:0}
+h1 b{color:var(--hot)}
+.micro,.count,footer{font:12px/1.4 var(--mono);letter-spacing:1px}
+.micro{color:var(--soft)}
+#language{font:600 13px var(--mono)}
+.mark{height:23px;width:6px;transform:skew(-23deg);background:var(--hot);box-shadow:10px 0 0 var(--hot),20px 0 0 var(--hot);margin:0 19px 0 5px}
+main{display:grid;grid-template-columns:minmax(290px,.85fr) minmax(0,1.15fr);align-items:start;gap:clamp(24px,4vw,58px);margin:32px 0 40px}
+figure{margin:0;position:sticky;top:22px}
+#cover{width:100%;aspect-ratio:3/4;display:block;object-fit:cover;background:var(--panel);border-radius:9px}
+.figtitle{margin:14px 0 6px}
+#title{font-weight:700;font-size:17px}
+.count{color:var(--hot)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.gallery button{padding:0;overflow:hidden;border:2px solid transparent;border-radius:6px}
+.gallery button[aria-pressed="true"]{border-color:var(--hot)}
+.gallery img{display:block;width:100%;height:72px;object-fit:cover;object-position:50% 61%}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0;letter-spacing:-.6px}
+p{margin:8px 0 0;color:var(--soft);font-size:14px}
+.btns{display:flex;gap:8px}
+label,.label,summary{display:block;font-weight:650;font-size:14px;color:#dce2df}
+label>span{display:block;margin-bottom:6px}
+select,input,textarea{display:block;width:100%;border-radius:6px;border:1px solid var(--edge);background:var(--panel);padding:10px 12px;line-height:1.5;font-size:15px;font-weight:400}
+select{height:45px;padding:6px 9px;text-overflow:ellipsis}
+textarea{resize:vertical;min-height:92px}
+#scene{height:136px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.fields{display:grid;gap:16px;margin:20px 0}
+details{padding:13px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+summary{display:list-item;color:var(--mint)}
+details label{margin-top:12px}
+#out{font:13px/1.55 var(--mono);background:#121618;color:#c5d0cc;height:165px;margin:10px 0}
+#copy{background:var(--hot);border-color:var(--hot);color:#20150c}
+#copy:hover{background:#ffc591}
+#note{min-height:20px;color:var(--mint)}
+#feedback{color:var(--mint);font-size:14px}
+footer{border-top:1px solid var(--edge);padding:18px 0 26px;color:var(--soft);flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:790px){.wrap{padding:0 18px}main{grid-template-columns:1fr;margin:22px 0;gap:24px}figure{position:static;display:grid;grid-template-columns:minmax(0,240px) 78px;justify-content:center;column-gap:12px}#cover{max-height:320px;object-position:center 62%;grid-column:1;grid-row:1}.gallery{grid-column:2;grid-row:1;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));min-height:0;gap:6px;margin:0}.gallery img{height:100%;max-height:100px}.figtitle,figcaption{grid-column:1/-1}header .micro{display:none}input,select,textarea{font-size:16px}#out{height:190px}.grid{gap:12px}.btns button{padding:8px 10px}.figtitle{margin:10px 0 2px}}
+@media(max-width:400px){.wrap{padding:0 12px}.row{gap:7px}.grid{gap:10px}button{padding:7px 10px}.micro{font-size:11px}.label{font-size:13px}#title{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="row"><i class="mark" aria-hidden="true"></i><h1>GTA <b>PS2</b> SHOT</h1></div>
+  <div class="row"><span class="micro">PROMPT STUDIO &nbsp; / &nbsp; 02</span><button id="language">English</button></div>
+</header>
+<main>
+<figure>
+  <img id="cover" alt="">
+  <div class="row figtitle"><span id="title"></span><span class="count" id="count"></span></div>
+  <figcaption class="micro" data-text="gallery"></figcaption>
+  <div class="gallery" id="tiles"></div>
+</figure>
+<section>
+  <div class="row"><h2 data-text="heading"></h2><button id="reset" data-text="reset"></button></div>
+  <p data-text="about"></p>
+  <div class="fields">
+    <div class="grid">
+      <label><span data-text="preset"></span><select id="preset"></select></label>
+      <label><span data-text="mode"></span><select id="mode"></select></label>
+    </div>
+    <label><span data-text="scene"></span><textarea id="scene" rows="5" spellcheck="false"></textarea></label>
+    <div id="controls">
+      <div class="grid" id="choices"></div>
+      <p id="note"></p>
+    </div>
+    <details id="extra">
+      <summary data-text="extra"></summary>
+      <label><span data-text="sign"></span><input id="sign" placeholder="南京復興"></label>
+      <label><span data-text="keep"></span><input id="keep"></label>
+      <label><span data-text="exclude"></span><input id="exclude"></label>
+    </details>
+  </div>
+  <div class="row">
+    <label for="out" class="label" data-text="result"></label>
+    <div class="btns"><button id="save">TXT ↓</button><button id="copy" data-text="copy"></button></div>
+  </div>
+  <textarea readonly id="out" spellcheck="false"></textarea>
+  <div class="row"><span class="micro" id="size"></span><span role="status" id="feedback"></span></div>
+</section>
+</main>
+<footer><span>GTA PS2 SHOT &nbsp; / &nbsp; 3:4</span><span data-text="local"></span></footer>
+</div>
+<script id="library" type="application/json">
+{
+  "scenes": {
+    "short-final": {
+      "title": "跑道外的海岸公路",
+      "scene": "A boxy teal 1990s two-door coupe with rectangular red tail lamps and silver rims slows on a two-lane coastal road beside an island airport at sunset. A white twin-engine passenger jet with a coral tail, landing gear extended, flies low from left to right across the road on short final, its entire side profile clear against the apricot sky. A chain-link airport fence runs along the right, with a striped approach light gantry behind it. Sparse crooked palms and a strip of turquoise sea sit on the left. Faded yellow lines lead from the car toward the bend.",
+      "camera": "chase",
+      "en": "Short final"
+    },
+    "last-ferry": {
+      "title": "渡輪靠岸",
+      "scene": "An adult courier in a faded orange windbreaker walks down the painted vehicle lane to a just-docked ferry. A deckhand pulls a rope across the ramp. Flat green hills fade behind the harbor in warm morning mist.",
+      "camera": "follow",
+      "en": "Last ferry"
+    },
+    "night-market": {
+      "title": "雨後的夜市巷口",
+      "scene": "At a Taiwanese night market after rain, an adult rider in a sea-green windbreaker and ivory open-face helmet turns a boxy white scooter into a narrow lane. A row of red lanterns hangs from striped awnings at upper left. On the right a vendor stands behind a stainless-steel noodle cart beside red plastic stools. Old tiled apartment fronts, window grilles and a tangle of cables recede into the dark blue street. The scooter's rectangular tail light leaves a short red patch on the asphalt. Keep both wheels on the road. No legible shop text.",
+      "camera": "chase",
+      "en": "Night market"
+    },
+    "last-bus": {
+      "title": "末班公車駛入隧道",
+      "scene": "From the driver's seat of an old city bus, a squared-off dashboard edges the bottom of the frame. A row of amber lamps recedes along a concrete tunnel. The only traffic ahead is a small cream van changing lanes.",
+      "camera": "first-person",
+      "en": "Tunnel run"
+    },
+    "empty-court": {
+      "title": "午後的空球場",
+      "scene": "An empty rooftop basketball court seen from the top of a concrete stairwell in late afternoon. One worn orange ball rolls toward a bent chain-link gate. No people or vehicles. A faded peach apartment block fills the far side of the court.",
+      "camera": "fixed",
+      "en": "Empty court"
+    },
+    "switchback": {
+      "title": "雪山髮夾彎",
+      "scene": "A mustard-yellow pickup rounds a switchback in light snow at blue hour. Small amber lights on the guardrail punctuate a cold blue valley. Angular fir trees disappear into pale mountain fog.",
+      "camera": "chase",
+      "en": "Switchback"
+    },
+    "wash-cycle": {
+      "title": "洗衣店的最後一枚硬幣",
+      "en": "Last token",
+      "camera": "portrait",
+      "scene": "Inside a small neighborhood laundromat an adult woman with a short black bob, silver hoop earrings, a faded orange work jacket and midnight-blue trousers leans toward a mint-green dryer. Her right hand is about to feed one coin into the slot. A ginger cat sits on a stack of folded blue towels in a yellow plastic laundry basket below her elbow. A row of chunky circular chrome dryer doors fills the back wall. Worn cream floor tiles and a rectangular window opening to a quiet street. Her face, the coin and the cat form a clear triangle. No lettering."
+    },
+    "gate-change": {
+      "title": "轉錯彎的行李車",
+      "en": "Wrong turn",
+      "camera": "chase",
+      "scene": "A yellow airport tug towing two blue luggage carts follows a painted turn beside a parked twinjet. One ground worker in a lime vest signals beside an orange cone. The wing stays above the service lane."
+    },
+    "taipei-bridge": {
+      "title": "天橋下的兩部計程車",
+      "en": "Two taxis",
+      "camera": "overhead",
+      "scene": "Two yellow taxis wait nose to tail outside an airport perimeter wall. A roadside mirror, white stop markings and the edge of a pedestrian bridge establish the height. The road is otherwise empty. No people."
+    },
+    "red-chair": {
+      "title": "早餐店的紅椅子",
+      "en": "Breakfast shift",
+      "camera": "fixed",
+      "scene": "An adult shopkeeper sets a red plastic chair under a folding table. A pale green fan faces a flat griddle. Beyond the half-raised shutter, a delivery bicycle leans against a tiled column."
+    },
+    "last-train": {
+      "title": "末班車進站",
+      "en": "Last train",
+      "camera": "first-person",
+      "scene": "From just behind a yellow platform line, a silver commuter train approaches on the left. A blue vending machine and a row of square support columns lead toward a tunnel mouth."
+    },
+    "harbor-van": {
+      "title": "漁港旁的麵包車",
+      "en": "Harbor van",
+      "camera": "passenger",
+      "scene": "An adult driver wearing a faded denim jacket looks toward a moored blue fishing boat through the side window of a small delivery van. One hand rests on the steering wheel. A red parking permit hangs from the mirror."
+    },
+    "alley-catch": {
+      "title": "巷口接球",
+      "en": "Alley catch",
+      "camera": "follow",
+      "scene": "An adult in a purple track jacket jogs after a loose baseball rolling along a concrete alley. A small dog watches from behind a mesh gate. Green window shades cast flat bands across the wall."
+    },
+    "pier": {
+      "title": "海邊的摩天輪",
+      "en": "End of the pier",
+      "camera": "chase",
+      "scene": "A maroon hatchback crawls toward a faded Ferris wheel on a seaside pier. Wooden boards lead to the amusement stalls. A low white railing separates the right lane from the water."
+    },
+    "payphone": {
+      "title": "加油站公用電話",
+      "en": "One last call",
+      "camera": "portrait",
+      "scene": "An adult mechanic in blue coveralls holds a red phone receiver to his left ear beside a coin-operated payphone. A cream pickup waits by a square fuel pump. The coiled cord and canopy posts frame the view."
+    },
+    "ridge": {
+      "title": "山路上的巴士站",
+      "en": "Ridge stop",
+      "camera": "fixed",
+      "scene": "An empty concrete bus shelter on a mountain switchback. A red umbrella rests on the bench. Two power pylons mark the next ridge. No people or traffic."
+    },
+    "breakwater": {
+      "title": "消波塊上的釣客",
+      "en": "Breakwater",
+      "camera": "follow",
+      "scene": "An adult angler carries a blue bucket down the top of a breakwater. A fishing rod angles up beside the right shoulder. Blocky concrete wave breakers and a white lighthouse mark the end of the path."
+    },
+    "radio": {
+      "title": "唱片行試聽室",
+      "en": "Listening booth",
+      "camera": "portrait",
+      "scene": "An adult wearing an olive shirt lifts one headphone cup off her ear in a neighborhood record shop. Square record sleeves line the rear wall. A scratched silver deck sits below her hands."
+    },
+    "runway-bus": {
+      "title": "接駁車窗外",
+      "en": "Apron shuttle",
+      "camera": "first-person",
+      "scene": "From the side window of an airport shuttle, a narrow-body jet turns onto a yellow taxi line. A red safety rail crosses the very bottom of the view. Farther back, a squat terminal and three light poles establish scale."
+    },
+    "overpass": {
+      "title": "高架橋下的球場",
+      "en": "Underpass",
+      "camera": "overhead",
+      "scene": "A pair of adults in contrasting basketball jerseys play one-on-one under a highway flyover. One worn hoop, painted semicircle and striped bridge pillars define the court. A small orange ball is mid-bounce."
+    },
+    "garage": {
+      "title": "修車廠捲門",
+      "en": "Closing time",
+      "camera": "fixed",
+      "scene": "A small mechanic's garage with a half-open steel shutter. A blue sedan sits on a low lift. A single tire and a yellow toolbox rest on oil-stained concrete. No people."
+    },
+    "cab": {
+      "title": "深夜計程車",
+      "en": "Back seat",
+      "camera": "first-person",
+      "scene": "From the rear middle seat of a taxi, an adult driver looks straight ahead. A square fare meter glows beside the steering wheel. The empty front passenger seat frames the right edge and the road continues beneath an overpass."
+    },
+    "storm-drain": {
+      "title": "河堤下的單車道",
+      "en": "River path",
+      "camera": "chase",
+      "scene": "An adult on a green mountain bike follows a river path toward a broad concrete bridge. The front wheel tracks a faded white stripe. Two distant apartment slabs rise beyond the embankment."
+    },
+    "diner": {
+      "title": "差一格的夾娃娃機",
+      "en": "One more try",
+      "camera": "portrait",
+      "scene": "An adult in a red bowling shirt leans over a claw-machine joystick in a roadside diner. The metal claw grips the edge of a stuffed green frog. A patient friend waits behind the cabinet, hands in pockets."
+    },
+    "side-street": {
+      "title": "街口的修鞋攤",
+      "en": "Shoe repairs",
+      "camera": "auto",
+      "scene": "A small shoe-repair stall beneath a weathered arcade. An adult cobbler places one tan boot on a wooden last. A blue stool and a hanging row of keys frame the workbench."
+    }
+  },
+  "options": {
+    "cameras": {
+      "auto": "Keep the stated or supplied viewpoint. Otherwise choose a playable eye-level angle with an open path through the middle distance. Do not invent a player avatar.",
+      "follow": "Place a steady third-person camera a few steps behind the walking subject, slightly above shoulder height. Keep the whole figure low in frame, feet grounded and the route visible beyond.",
+      "chase": "Use a centered third-person driving camera slightly above and behind the vehicle. Keep its full silhouette and tire contact low in frame, the lane readable up to the next bend and the horizon level.",
+      "first-person": "Use the stated observer's eye position. Let foreground edges establish scale without blocking the view. Do not add a third-person avatar or fabricate a steering wheel.",
+      "fixed": "Use a stationary in-world camera at the stated vantage point. Let the action cross the frame without adding a player character.",
+      "portrait": "Frame the subject at conversational distance from a slight three-quarter angle. Show the hands and the immediate task when visible. Use broad cheek planes, painted eyes, solid hair clumps and simple bent finger shapes. Keep the setting in focus.",
+      "passenger": "Look across the cabin from the passenger seat. Use the near dashboard and window frame for depth. Keep the driver, steering wheel and road on their correct sides. Do not add another passenger.",
+      "overhead": "Look diagonally down from a reachable elevated position. Keep vertical scale, contact shadows and readable paths below. Avoid an orthographic map or a miniature tilt-shift effect."
+    },
+    "overlays": {
+      "off": "No HUD, menus, captions, watermarks or decorative logos.",
+      "map": "Add only a small circular street radar in the lower left, inset from the edges. Draw simple roads consistent with the scene and one player arrow. No other HUD, numbers, captions or watermarks.",
+      "on": "Place a small original street radar at bottom left and one short health bar at top right, inset from the edges. Keep the subject clear. No captions, counters or watermarks.",
+      "full": "Add a compact original console HUD. Align a circular radar with nearby streets at lower left. Group a small clock, one health bar and a green cash counter at upper right. Use blocky numerals and even safe margins. No central text, menus or watermarks."
+    },
+    "lights": {
+      "scene": "Respect the local time and color of the scene. Default to warm, slightly saturated lighting where unspecified. Keep cool scenes cool and confine warm accents to practical sources.",
+      "dawn": "Use apricot light across upper surfaces, muted blue shadow planes and pale washed-out distance.",
+      "noon": "Use high sun, a dry pale sky gradient, short dark contact shapes and faded top-facing colors. Keep bright areas flat.",
+      "sunset": "Use a warm amber wash, peach sky fading to ochre, longer simple shadows and a slightly dusty horizon. Keep detail in the shaded side of the subject.",
+      "blue-hour": "Use cool indigo ambient light and a narrow band of pale sky. Keep amber points of light small and local.",
+      "night": "Use dark navy ambient light with distinct pools of sodium orange and flat illuminated windows. Draw pin lights with small translucent sprites. Keep shadow geometry visible.",
+      "interior": "Use flat fluorescent ceiling light and painted patches of occlusion under furniture. Keep the room corners readable. Avoid studio rim lighting."
+    },
+    "weather": {
+      "scene": "Keep the stated weather and visibility.",
+      "clear": "Use dry surfaces and gently desaturated distance. Keep the foreground clear.",
+      "rain": "Use sparse straight rain streaks and short, broken patches of reflected color on wet ground. Avoid mirror reflections.",
+      "after-rain": "The rain has stopped. Show dark road patches, small puddles and a few blunt reflections. No falling rain.",
+      "fog": "Let the farthest structures disappear into the sky color. Keep one readable middle layer, with crisp foreground silhouettes.",
+      "dust": "Use a tan distance veil and low, flat dust sprites near movement. Avoid cinematic light shafts."
+    },
+    "captures": {
+      "clean": "Use a clean game feed with a hint of texture filtering. No scanline overlay, video noise or artificial pixel grid.",
+      "composite": "Simulate a lightly softened composite-video feed with tiny color bleed along bright edges and a trace of interlace on movement. Keep silhouettes distinct. No screen frame.",
+      "crt": "Use subtle horizontal line variation and faint phosphor softness on bright colors. Keep the image full-bleed. No monitor casing, strong moire or curved black borders."
+    },
+    "references": {
+      "none": "",
+      "restyle": "Use image 1 for the entire scene. Retain identities, object counts, pose, clothing, viewpoint and left-right relationships except for explicit changes. Rebuild foreground and background in the same geometry. Extend edges to fit rather than stretching.",
+      "identity": "Use image 1 for the subject's identity, complexion, hair silhouette, body proportions, clothing and accessories. Put that subject in the described new setting. Do not import the source background or an extra copy of the subject.",
+      "scene-style": "Use image 1 for content, framing, pose, clothing and spatial layout. Use image 2 only for polygon density, texture treatment, light and palette. Do not import people, lettering, UI or landmarks from image 2.",
+      "subject-scene": "Use image 1 for the subject's identity and clothing. Place the subject into image 2, taking its setting, perspective, scale, pose and light. Replace the intended subject once. Retain bystanders, avoid duplicate figures and match the contact shadows."
+    }
+  },
+  "prompt": "Create ONE vertical 3:4 image that looks like a genuine early-2000s PS2 open-world gameplay screenshot, inspired by GTA: San Andreas.\nSCENE: {scene}\n{reference}CAMERA: {camera}\nRENDERING: Build the whole scene with low-to-medium polygon 3D models, angular silhouettes, simplified slightly blurry textures, subtle pixelation and retro game shadows. Paint small details into diffuse textures. Use broad shading across faces, simple contact patches and stepped edges on diagonals. Reduce distant detail in layers while keeping the near action clear.\nLIGHT: {light} {weather}\nSIGNAL: {capture}\nFRAME: {overlay} Use one uninterrupted edge-to-edge view and original in-world assets.\n{constraints}AVOID: Photorealism, modern AAA graphics, cinematic lighting, posters, illustration styles, 2D pixel art, glossy ray tracing, photographic bokeh, split panels and title graphics.",
+  "classic": "Create ONE vertical 3:4 image that looks like a genuine early-2000s PS2 open-world gameplay screenshot, inspired by GTA: San Andreas.\nSCENE: {scene}\nUse low-to-medium polygon 3D models, angular shapes, simplified slightly blurry textures, subtle pixelation, retro game shadows, and warm, slightly saturated lighting. Avoid photorealism, modern AAA graphics, cinematic lighting, posters, and illustration styles.",
+  "covers": {
+    "short-final": "examples/short-final.png",
+    "night-market": "examples/night-market.png",
+    "wash-cycle": "examples/wash-cycle.png"
+  }
+}
+</script>
+<script id="engine">
+function compose(data, state) {
+  const clean = v => v.trim().replace(/\s+/gu, " ");
+  const scene = clean(state.scene).replace(/^scene:\s*/i,"");
+  if (!scene || ["{scene}", "[scene]", "[打入你想那幅圖片的提示字形容一下圖片的場景]"].includes(scene.toLowerCase())) return "";
+  if (state.mode === "classic") return data.classic.replace("{scene}", () => scene);
+  const opt = data.options;
+  const vars = {scene, camera:opt.cameras[state.camera], light:opt.lights[state.light],
+    weather:opt.weather[state.weather], capture:opt.captures[state.capture], overlay:opt.overlays[state.overlay],
+    reference:"", constraints:""};
+  if (state.reference !== "none") vars.reference = "REFERENCE: "+opt.references[state.reference]+"\n";
+  const sign = state.sign.trim();
+  if (sign) vars.constraints += "SIGN: Render "+JSON.stringify(sign)+" exactly once as physical lettering in the scene. Preserve script and spacing. Never display it as a subtitle.\n";
+  for (const key of ["keep","exclude"]) {
+    if (clean(state[key])) vars.constraints += key.toUpperCase()+": "+clean(state[key])+"\n";
+  }
+  return data.prompt.replace(/\{([a-z]+)\}/g, (_, k) => vars[k]);
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("library").textContent);
+const gallery = Object.keys(data.covers);
+const fields = {camera:"cameras",light:"lights",weather:"weather",overlay:"overlays",capture:"captures",reference:"references"};
+const defaults = {camera:"auto",light:"scene",weather:"scene",overlay:"off",capture:"clean",reference:"none"};
+const featured = {"night-market":{light:"night",weather:"after-rain",overlay:"map"},"wash-cycle":{light:"interior"}};
+const names = {
+  heading:["組合提示詞","Build a prompt"],reset:["重設","Reset"],gallery:["實際生成範例 · 點選縮圖套用場景，圖片不會即時變動","Generated examples · Select a scene. Images are static."],
+  about:["選擇範例或寫下自己的場景。複製後貼到生圖工具使用。","Choose a preset or write a scene, then paste the prompt into an image tool."],
+  mode:["模式","Mode"],preset:["場景選單","Preset"],scene:["場景描述","Scene"],extra:["招牌文字、保留細節與排除項目","Sign lettering, details and exclusions"],
+  camera:["鏡頭","Camera"],light:["光線","Light"],weather:["天氣","Weather"],capture:["訊號質感","Capture"],reference:["參考圖片","Reference images"],overlay:["遊戲介面","HUD"],
+  sign:["招牌上的原文","Exact lettering"],keep:["必須保留","Keep"],exclude:["不要出現","Exclude"],result:["提示詞","Prompt"],copy:["複製提示詞","Copy prompt"],copied:["已複製","Copied"],
+  manual:["請手動複製選取文字","Copy the selected text manually"],empty:["請輸入場景","Enter a scene"],custom:["自訂場景","Custom scene"],directed:["進階構圖","Directed"],classic:["原版三行","Classic"],
+  hint:["場景若已寫明時間或天氣，請選「依場景」。","For time or weather already in your scene, choose As written."],
+  note1:["另將原圖附在生圖工具中。這裡不會讀取照片。","Attach the photo in your image editor. This tool does not read photographs."],
+  note2:["請依選單順序在生圖工具中附上兩張圖。","Attach two images in the selected order in your image editor."],
+  local:["離線運作 · 不上傳資料","OFFLINE · NO UPLOADS"],
+  chars:[" 字元"," characters"]
+};
+const labels = {
+  camera:[["依場景","人物跟拍","追車","第一人稱","固定機位","人物近景","副駕視角","高處俯視"],["As written","On foot","Chase","First person","Fixed","Portrait","Passenger","Overhead"]],
+  light:[["依場景","黎明","正午","黃昏","藍調時刻","夜晚","室內日光燈"],["As written","Dawn","Noon","Sunset","Blue hour","Night","Fluorescent"]],
+  weather:[["依場景","晴朗","下雨","雨後","霧","沙塵"],["As written","Clear","Rain","After rain","Fog","Dust"]],
+  overlay:[["關閉","只有小地圖","小地圖與血條","完整介面"],["Off","Map only","Map + bar","Full HUD"]],
+  capture:[["乾淨畫面","複合影像","映像管"],["Clean","Composite","CRT"]],
+  reference:[["無","原圖重繪","保留人物","場景＋風格","人物＋場景"],["None","Restyle","Identity","Scene + style","Subject + scene"]]
+};
+let lang = 0, cover = "night-market";
+const t = key => names[key][lang];
+const title = id => data.scenes[id][lang ? "en" : "title"];
+for (const name of Object.keys(fields)) {
+  const label = document.createElement("label"), text = document.createElement("span"), menu = document.createElement("select");
+  text.dataset.text = name; menu.id = name; label.append(text,menu); $("choices").append(label);
+}
+for (const key of gallery) {
+  const button = document.createElement("button"), image = new Image();
+  image.alt = ""; image.src = data.covers[key]; button.append(image); button.dataset.id = key;
+  button.addEventListener("click", () => loadScene(key)); $("tiles").append(button);
+}
+function menu(name, pairs) {
+  const el = $(name), old = el.value;
+  el.replaceChildren(...pairs.map(([value,text]) => new Option(text,value)));
+  if (pairs.some(([key])=>key===old)) el.value = old;
+}
+function paintGallery() {
+  $("title").textContent = title(cover);
+  $("cover").src = data.covers[cover]; $("cover").alt = title(cover);
+  $("count").textContent = "0"+(gallery.indexOf(cover)+1)+" / 03";
+  for (const b of $("tiles").children) {
+    b.setAttribute("aria-label",title(b.dataset.id));
+    b.setAttribute("aria-pressed",String(cover === b.dataset.id));
+  }
+}
+function translate() {
+  document.documentElement.lang = lang ? "en" : "zh-Hant";
+  $("language").textContent = lang ? "繁體中文" : "English";
+  for (const el of document.querySelectorAll("[data-text]")) el.textContent = t(el.dataset.text);
+  menu("preset",[["",t("custom")],...Object.keys(data.scenes).map(k=>[k,title(k)])]);
+  menu("mode",[["directed",t("directed")],["classic",t("classic")]]);
+  for (const [key,group] of Object.entries(fields)) {
+    menu(key,Object.keys(data.options[group]).map((id,i)=>[id,labels[key][lang][i]]));
+  }
+  paintGallery(); update();
+}
+function update() {
+  const state = {};
+  for (const key of ["scene","mode","sign","keep","exclude",...Object.keys(fields)]) state[key] = $(key).value;
+  $("extra").hidden = $("controls").hidden = state.mode === "classic";
+  const ref = state.reference;
+  $("note").textContent = t(ref==="none" ? "hint" : ref.includes("-") ? "note2" : "note1");
+  const text = compose(data,state);
+  $("out").value = text;
+  $("copy").disabled = $("save").disabled = !text;
+  $("feedback").textContent = text ? "" : t("empty");
+  $("size").textContent = Array.from(text).length+t("chars");
+}
+function loadScene(id) {
+  $("preset").value = id;
+  const item = data.scenes[id];
+  $("scene").value = item ? item.scene : "";
+  for (const key of ["keep","exclude","sign"]) $(key).value = "";
+  const settings = {...defaults,camera:item ? item.camera : "auto",...featured[id]};
+  for (const [key,value] of Object.entries(settings)) $(key).value = value;
+  if (gallery.includes(id)) {cover = id; paintGallery();}
+  update();
+}
+$("language").onclick = () => {lang = 1-lang; translate();};
+$("reset").onclick = () => {$("mode").value = "directed"; $("extra").open = false; loadScene("night-market");};
+$("preset").onchange = event => loadScene(event.target.value);
+$("scene").addEventListener("input", () => {$("preset").value = "";});
+for (const id of ["scene","mode","sign","keep","exclude",...Object.keys(fields)]) $(id).addEventListener("input", update);
+$("copy").onclick = async () => {
+  try {await navigator.clipboard.writeText($("out").value); $("feedback").textContent = t("copied");}
+  catch {
+    $("out").focus(); $("out").select();
+    let copied = false;
+    try {copied = document.execCommand("copy");} catch {}
+    $("feedback").textContent = t(copied ? "copied" : "manual");
+  }
+};
+$("save").onclick = () => {
+  const a = document.createElement("a"), url = URL.createObjectURL(new Blob([$("out").value+"\n"],{type:"text/plain;charset=utf-8"}));
+  a.href = url; a.download = "gta-ps2-shot.txt"; a.click(); setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+translate(); loadScene("night-market");
+</script>
+</body>
+</html>
