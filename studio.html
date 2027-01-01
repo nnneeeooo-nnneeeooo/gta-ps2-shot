@@ -43,6 +43,11 @@ select,input,textarea{display:block;width:100%;border-radius:6px;border:1px soli
 select{height:45px;padding:6px 9px;text-overflow:ellipsis}
 textarea{resize:vertical;min-height:92px}
 #scene{height:136px}
+.batch{display:flex;align-items:center;gap:9px;cursor:pointer;margin-top:-6px}
+.batch input{width:18px;height:18px;accent-color:var(--mint);margin:0}
+.batch span{margin:0}
+#size{overflow-wrap:anywhere}
+#feedback{text-align:right}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
 .fields{display:grid;gap:16px;margin:20px 0}
 details{padding:13px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
@@ -81,6 +86,7 @@ footer{border-top:1px solid var(--edge);padding:18px 0 26px;color:var(--soft);fl
       <label><span data-text="mode"></span><select id="mode"></select></label>
     </div>
     <label><span data-text="scene"></span><textarea id="scene" rows="5" spellcheck="false"></textarea></label>
+    <label class="batch"><input type="checkbox" id="batch"><span data-text="batch"></span></label>
     <div id="controls">
       <div class="grid" id="choices"></div>
       <p id="note"></p>
@@ -313,6 +319,17 @@ footer{border-top:1px solid var(--edge);padding:18px 0 26px;color:var(--soft);fl
 }
 </script>
 <script id="engine">
+function buildSet(data, state, many) {
+  const lines = many ? state.scene.split(/\r\n?|\n/) : [state.scene];
+  const prompts = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    const value = compose(data, {...state, scene:lines[i]});
+    if (!value) return {text:"", count:0, error:i+1};
+    prompts.push(value);
+  }
+  return {text:prompts.join("\n\n"), count:prompts.length, error:0};
+}
 function compose(data, state) {
   const clean = v => v.trim().replace(/\s+/gu, " ");
   const scene = clean(state.scene).replace(/^scene:\s*/i,"");
@@ -340,6 +357,8 @@ const fields = {camera:"cameras",light:"lights",weather:"weather",overlay:"overl
 const defaults = {camera:"auto",light:"scene",weather:"scene",overlay:"off",capture:"clean",reference:"none"};
 const featured = {"night-market":{light:"night",weather:"after-rain",overlay:"map"},"wash-cycle":{light:"interior"}};
 const names = {
+  batch:["批次製作 · 每行一個場景，共用下方設定","Batch · One scene per line, same settings"],
+  total:[" 組提示詞"," prompts"],bad:["場景無效，請檢查第 ","Check line "],line:[" 行",""],
   heading:["組合提示詞","Build a prompt"],reset:["重設","Reset"],gallery:["實際生成範例 · 點選縮圖套用場景，圖片不會即時變動","Generated examples · Select a scene. Images are static."],
   about:["選擇範例或寫下自己的場景。複製後貼到生圖工具使用。","Choose a preset or write a scene, then paste the prompt into an image tool."],
   mode:["模式","Mode"],preset:["場景選單","Preset"],scene:["場景描述","Scene"],extra:["招牌文字、保留細節與排除項目","Sign lettering, details and exclusions"],
@@ -403,11 +422,12 @@ function update() {
   $("extra").hidden = $("controls").hidden = state.mode === "classic";
   const ref = state.reference;
   $("note").textContent = t(ref==="none" ? "hint" : ref.includes("-") ? "note2" : "note1");
-  const text = compose(data,state);
+  const many = $("batch").checked;
+  const {text, count, error} = buildSet(data,state,many);
   $("out").value = text;
   $("copy").disabled = $("save").disabled = !text;
-  $("feedback").textContent = text ? "" : t("empty");
-  $("size").textContent = Array.from(text).length+t("chars");
+  $("feedback").textContent = text ? "" : many && error ? t("bad")+error+t("line") : t("empty");
+  $("size").textContent = (many ? count+t("total")+" · " : "")+Array.from(text).length+t("chars");
 }
 function loadScene(id) {
   $("preset").value = id;
@@ -420,7 +440,8 @@ function loadScene(id) {
   update();
 }
 $("language").onclick = () => {lang = 1-lang; translate();};
-$("reset").onclick = () => {$("mode").value = "directed"; $("extra").open = false; loadScene("night-market");};
+$("batch").addEventListener("change",update);
+$("reset").onclick = () => {$("batch").checked = false; $("mode").value = "directed"; $("extra").open = false; loadScene("night-market");};
 $("preset").onchange = event => loadScene(event.target.value);
 $("scene").addEventListener("input", () => {$("preset").value = "";});
 for (const id of ["scene","mode","sign","keep","exclude",...Object.keys(fields)]) $(id).addEventListener("input", update);
@@ -435,7 +456,7 @@ $("copy").onclick = async () => {
 };
 $("save").onclick = () => {
   const a = document.createElement("a"), url = URL.createObjectURL(new Blob([$("out").value+"\n"],{type:"text/plain;charset=utf-8"}));
-  a.href = url; a.download = "gta-ps2-shot.txt"; a.click(); setTimeout(()=>URL.revokeObjectURL(url),5000);
+  a.href = url; a.download = $("batch").checked ? "gta-ps2-shot-batch.txt" : "gta-ps2-shot.txt"; a.click(); setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
 translate(); loadScene("night-market");
 </script>

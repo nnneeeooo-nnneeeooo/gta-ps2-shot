@@ -37,3 +37,17 @@ for (const scene of ['', 'SCENE: ', '   ', '[scene]', '{scene}']) {
   assert.equal(compose(data,{...defaults,scene}),'');
 }
 console.log(records.length+' prompt parity checks and 5 invalid inputs passed.');
+
+const buildSet = runInNewContext(engine + '\nbuildSet', {}, {timeout: 2000});
+const scenes = Array.from({length:100}, (_,i)=>'第 '+(i+1)+' 班車抵達南京復興');
+const many = {...defaults, scene:scenes.join('\r\n\n'), overlay:'map', sign:'月台  B'};
+const batch = buildSet(data, many, true);
+assert.equal(batch.count, scenes.length);
+assert.deepEqual(batch.text.split('\n\n'), scenes.map(scene=>compose(data,{...many,scene})));
+assert.equal(buildSet(data,many,false).text,compose(data,many));
+const invalid = buildSet(data,{...many,scene:'a\n\n[scene]\nx'},true);
+assert.equal(invalid.error,3);
+assert.equal(invalid.text,'');
+assert.equal(buildSet(data,{...many,scene:'\n  \n'},true).count,0);
+assert.equal(buildSet(data,{...many,mode:'classic'},true).text.split('\n\n').length,100);
+console.log('Offline batch parity passed for 100 scenes, plus invalid input and classic mode.');

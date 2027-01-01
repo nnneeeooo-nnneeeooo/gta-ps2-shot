@@ -4,6 +4,7 @@
 import argparse
 import json
 import sys
+from functools import lru_cache
 from pathlib import Path
 from string import Formatter
 
@@ -21,16 +22,28 @@ REF_COUNT = {"none": 0, "restyle": 1, "identity": 1, "scene-style": 2, "subject-
 PLACEHOLDERS = {"{scene}", "[scene]", "[打入你想那幅圖片的提示字形容一下圖片的場景]"}
 
 
-def read_object(filename):
+@lru_cache(maxsize=2)
+def _catalog(filename):
     data = json.loads((ASSETS / filename).read_text(encoding="utf-8"))
     if not isinstance(data, dict) or not data:
         raise ValueError(f"{filename} must contain a non-empty JSON object")
     return data
 
 
+def read_object(filename):
+    # Keep mutable objects from callers separate from the packaged catalog.
+    from copy import deepcopy
+    return deepcopy(_catalog(filename))
+
+
+@lru_cache(maxsize=2)
+def _template(filename):
+    return (ASSETS / filename).read_text(encoding="utf-8").strip()
+
+
 def fill(filename, **values):
     """Interpolate each plain, validated slot once. Never evaluate user text."""
-    template = (ASSETS / filename).read_text(encoding="utf-8").strip()
+    template = _template(filename)
     keys = []
     for _, key, spec, conv in Formatter().parse(template):
         if key is not None:
@@ -75,7 +88,7 @@ def compose(request):
         raise ValueError("choose either --hud or --overlay")
 
     if "example" in request:
-        presets = read_object("scenes.json")
+        presets = _catalog("scenes.json")
         key = normalized(request["example"], "example")
         if key not in presets:
             raise ValueError("unknown example. Run --list for available IDs")
@@ -97,7 +110,7 @@ def compose(request):
     choice.update({key: request[key] for key in DEFAULTS if key in request})
     if hud:
         choice["overlay"] = "on"
-    options = read_object("options.json")
+    options = _catalog("options.json")
     fragments = {}
     for key, value in choice.items():
         values = options[GROUP[key]]
@@ -169,8 +182,9 @@ def arguments():
     source.add_argument("--batch", metavar="FILE", help="JSON Lines input file, or - for stdin")
     parser.add_argument("--classic", action="store_true", help="original three-line prompt")
     parser.add_argument("--hud", action="store_true", help="alias for --overlay on")
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save a new file and print only OK")
     parser.add_argument("--json", action="store_true", help="print metadata with the prompt")
-    options = read_object("options.json")
+    options = _catalog("options.json")
     for key, group in GROUP.items():
         parser.add_argument("--" + key, choices=options[group].keys())
     parser.add_argument("--sign", help="literal in-world lettering")
@@ -179,32 +193,40 @@ def arguments():
     return parser
 
 
+def produce(request):
+    """Validate and compose before creating a destination."""
+    as_json = request.pop("json", False)
+    if request.pop("list", False):
+        if request:
+            raise ValueError("--list accepts only --json and --output")
+        scenes = _catalog("scenes.json")
+        if as_json:
+            return json.dumps(scenes, ensure_ascii=False, indent=2)
+        return "\n".join(f"{key:16} {item['camera']:13} {item['title']} / {item['en']}"
+                         for key, item in scenes.items())
+    if "batch" in request:
+        path = request.pop("batch")
+        if request or as_json:
+            raise ValueError("--batch takes its own options per row and always emits JSON Lines")
+        data = sys.stdin.buffer.read() if path == "-" else Path(path).read_bytes()
+        return batch(data.decode("utf-8-sig"))
+    if request.get("scene") == "-":
+        request["scene"] = sys.stdin.buffer.read().decode("utf-8-sig")
+    result = compose(request)
+    return json.dumps(result, ensure_ascii=False, indent=2) if as_json else result["prompt"]
+
+
 def main(argv=None):
     try:
-        parser = arguments()
-        request = vars(parser.parse_args(argv))
-        as_json = request.pop("json", False)
-        if request.pop("list", False):
-            if request:
-                raise ValueError("--list accepts only --json")
-            scenes = read_object("scenes.json")
-            if as_json:
-                print(json.dumps(scenes, ensure_ascii=False, indent=2))
-            else:
-                for key, item in scenes.items():
-                    print(f"{key:16} {item['camera']:13} {item['title']} / {item['en']}")
-            return 0
-        if "batch" in request:
-            path = request.pop("batch")
-            if request or as_json:
-                raise ValueError("--batch takes its own options per row and always emits JSON Lines")
-            data = sys.stdin.buffer.read() if path == "-" else Path(path).read_bytes()
-            print(batch(data.decode("utf-8-sig")))
-            return 0
-        if request.get("scene") == "-":
-            request["scene"] = sys.stdin.buffer.read().decode("utf-8-sig")
-        result = compose(request)
-        print(json.dumps(result, ensure_ascii=False, indent=2) if as_json else result["prompt"])
+        request = vars(arguments().parse_args(argv))
+        target = request.pop("output", None)
+        text = produce(request)
+        if target is None:
+            print(text)
+        else:
+            with target.open("x", encoding="utf-8", newline="\n") as dest:
+                dest.write(text + "\n")
+            print("OK")
         return 0
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         print(f"error: {exc}", file=sys.stderr)

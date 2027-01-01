@@ -32,6 +32,7 @@ jobs:
         run: |
           python tools/studio.py --check
           node tests/studio.mjs
+          node tests/controls.mjs
           python tools/studio.py --standalone
       - name: Build distribution archives
         if: matrix.python == '3.11'

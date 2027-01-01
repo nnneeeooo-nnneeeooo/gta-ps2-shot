@@ -1,6 +1,6 @@
 # GTA PS2 Shot
 
-**[下載完整倉庫 ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot.zip)** · [給 AI 助理的安裝說明](INSTALL.md) · [English](README.en.md) · [所有下載](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.1.0) · [MIT](LICENSE)
+**[下載完整倉庫 ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot.zip)** · [給 AI 助理的安裝說明](INSTALL.md) · [English](README.en.md) · [所有下載](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.2.0) · [MIT](LICENSE)
 
 把下方連結貼給 Muse、ChatGPT 或其他能接收 ZIP 的助理。這個連結直接提供完整倉庫，已整理成一個名叫 `gta-ps2-shot` 的技能資料夾。
 
@@ -11,6 +11,8 @@ https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta
 如果助理只能讀取網頁，可分享 [純文字安裝入口](https://raw.githubusercontent.com/nnneeeooo-nnneeeooo/gta-ps2-shot/main/INSTALL.md)。看到安裝提示時，確認來源後再同意。App 需支援技能匯入和生圖，否則只能在當次對話使用它能讀取的內容，或取得提示詞。
 
 安裝後，說「用 GTA PS2 Shot 畫雨夜的台北」就能開始。也可以描述鏡頭、人物、時間、天氣或附上照片，預設生成一張 **3:4 直式 PS2 風格遊戲截圖**。靈感來自《GTA: San Andreas》。
+
+**[離線批次編輯器](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot-studio.html)**　勾選「批次製作」，每行寫一個場景。編排和匯出提示詞都在裝置上完成，只有送到生圖工具的場景才會請求生成。[查看用量實測](docs/usage.md)
 
 | 跑道外的海岸公路 | 雨後的夜市巷口 | 洗衣店的最後一枚硬幣 |
 | :---: | :---: | :---: |
@@ -90,12 +92,13 @@ python shot.py --batch examples/requests.jsonl > prompts.jsonl
 python -m unittest discover -s tests -v
 python tools/studio.py --check
 node tests/studio.mjs
+node tests/controls.mjs
 python tools/package.py
 python tools/studio.py --standalone
 python tools/full_package.py
 ```
 
-第三行需要 Node.js。最後一行從 Git 暫存區讀取倉庫檔案，建立可分享的 `dist/gta-ps2-shot.zip`。在解壓後的資料夾內執行 `python tools/full_package.py --verify` 可離線檢查每個檔案。
+網頁測試需要 Node.js。最後一行從 Git 暫存區讀取倉庫檔案，建立可分享的 `dist/gta-ps2-shot.zip`。在解壓後的資料夾內執行 `python tools/full_package.py --verify` 可離線檢查每個檔案。
 
 [實測與來源](docs/research.md) · [人工驗收](examples/evaluation.md) · [圖片分工](plugin/skills/gta-ps2-shot/references/photos.md) · [貢獻](CONTRIBUTING.md) · [發布](docs/publish.md)
 

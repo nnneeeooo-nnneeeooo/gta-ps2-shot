@@ -1,6 +1,6 @@
 # GTA PS2 Shot
 
-**[Download the full repository ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot.zip)** · [Agent installation](INSTALL.md) · [繁體中文](README.md) · [All downloads](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.1.0) · [MIT](LICENSE)
+**[Download the full repository ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot.zip)** · [Agent installation](INSTALL.md) · [繁體中文](README.md) · [All downloads](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.2.0) · [MIT](LICENSE)
 
 Share this one link with an assistant that accepts archives. It delivers the entire repository as one installable `gta-ps2-shot` folder.
 
@@ -11,6 +11,8 @@ https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta
 For agents that read web pages, share the [plain text installation guide](https://raw.githubusercontent.com/nnneeeooo-nnneeeooo/gta-ps2-shot/main/INSTALL.md). Review any installation request in the app. If the host cannot persist a skill, it may still use the material in the current chat. Text-only hosts produce a prompt.
 
 Try “Use GTA PS2 Shot to draw Taipei on a rainy night.” A few words, a detailed brief or a photo can guide **one vertical 3:4 gameplay still** inspired by the PS2 era of *GTA: San Andreas*.
+
+**[Offline batch editor](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot-studio.html)** · Enable Batch, then enter one scene per line. Preview and export locally without calling a model. Only send selected prompts to a renderer. [How we measured text usage](docs/usage.md)
 
 | Short final | Night market | Last token |
 | :---: | :---: | :---: |
@@ -82,11 +84,12 @@ Use the default light and weather if the scene already specifies them. The previ
 python -m unittest discover -s tests -v
 python tools/studio.py --check
 node tests/studio.mjs
+node tests/controls.mjs
 python tools/package.py
 python tools/studio.py --standalone
 python tools/full_package.py
 ```
 
-Only the parity test uses Node.js. The package and studio scripts build the small downloads. The final command reads the Git index and creates `dist/gta-ps2-shot.zip`. In the extracted folder run `python tools/full_package.py --verify` to check every file offline. See [contributing](CONTRIBUTING.md), [source notes](docs/research.md) and [evaluation cases](examples/evaluation.md). Text tests do not guarantee image quality.
+Both browser logic tests use Node.js. The package and studio scripts build the small downloads. The final command reads the Git index and creates `dist/gta-ps2-shot.zip`. In the extracted folder run `python tools/full_package.py --verify` to check every file offline. See [contributing](CONTRIBUTING.md), [source notes](docs/research.md) and [evaluation cases](examples/evaluation.md). Text tests do not guarantee image quality.
 
 Independent project under the [MIT license](LICENSE). All example images are AI generations. No extracted game assets are included. This project has no affiliation with Rockstar Games, Take-Two Interactive or Sony Interactive Entertainment. All trademarks belong to their respective owners.
