@@ -17,6 +17,15 @@ from package import FILES, NAME, PLUGIN, SKILL, build  # noqa: E402
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_muse_discovery_metadata(self):
+        fields = dict(line.split(": ", 1) for line in
+                      (SKILL / "skill.yaml").read_text(encoding="utf-8").splitlines())
+        self.assertEqual(fields["name"], NAME)
+        self.assertEqual(json.loads(fields["title"]), "GTA PS2 Shot")
+        self.assertIn("PS2", json.loads(fields["description"]))
+        self.assertEqual(fields["include_in_prompt"], "false")
+        self.assertIn("skill.yaml", FILES)
+
     def test_frontmatter_and_interface(self):
         md = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         front = md.split("---\n", 2)[1]
@@ -89,6 +98,9 @@ class RepositoryTests(unittest.TestCase):
                 with ZipFile(package) as archive:
                     self.assertIsNone(archive.testzip())
                     self.assertEqual(set(archive.namelist()), expected)
+                    for resource in FILES:
+                        self.assertEqual(archive.read(f"{prefix}/{resource}"),
+                                         (SKILL / resource).read_bytes())
                     archive.extractall(folder)
                 script = folder / prefix / "scripts/build_prompt.py"
                 out = subprocess.check_output(

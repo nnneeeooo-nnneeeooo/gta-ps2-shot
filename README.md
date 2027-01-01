@@ -1,6 +1,6 @@
 # GTA PS2 Shot
 
-[English](README.en.md) · [安裝](#安裝) · [離線編輯器](studio.html) · [研究筆記](docs/research.md) · [MIT](LICENSE)
+[English](README.en.md) · [下載 v2.0.0](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.0.0) · [安裝](#安裝) · [研究筆記](docs/research.md) · [MIT](LICENSE)
 
 輸入一句場景，或附上一張照片，生成一張 **3:4 直式 PS2 風格遊戲截圖**。靈感來自《GTA: San Andreas》。可直接生圖，也能只輸出提示詞。
 
@@ -10,6 +10,22 @@
 | [追車 · 黃昏](examples/short-final.txt) | [追車 · 只有小地圖](examples/night-market.txt) | [近景 · 室內日光燈](examples/wash-cycle.txt) |
 
 三張範例均為實際生成的 1086 × 1448 圖片。點圖片看原圖，點下方文字看當次使用的提示詞。第一張保留自 1.0，另兩張使用 2.0。
+
+## 貼給 Muse 或 ChatGPT
+
+複製這段到 App 的對話框。看到安裝提示時，確認來源與內容後再同意。
+
+```text
+請幫我安裝 GTA PS2 Shot v2.0.0，保留整個技能資料夾，裝好後確認能找到它。
+https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/tree/v2.0.0/plugin/skills/gta-ps2-shot
+如果無法永久安裝，請告訴我，並在這次對話中先套用它。
+```
+
+裝好後，直接說「用 GTA PS2 Shot 畫雨夜的台北」就能開始。你也可以寫清楚每個細節，或直接附上照片。
+
+若 App 讀不到 GitHub，可下載 [完整技能 ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-skill-v2.0.0.zip)，交給支援匯入技能的 App。能否儲存技能和直接生圖取決於帳號與 App 功能。只有文字功能時會提供生圖提示詞。
+
+[全部下載與用法](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.0.0) · [外掛 ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-plugin-v2.0.0.zip) · [單檔離線編輯器](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-studio.html)
 
 ## 先試這三句
 

@@ -1,0 +1,5 @@
+name: gta-ps2-shot
+title: "GTA PS2 Shot"
+description: "Turn a few words, a detailed scene or a photo into one vertical 3:4 PS2-style gameplay image. 用一句話、詳細描述或照片生成 GTA 風格遊戲截圖，也可只輸出提示詞。"
+category: "Creative"
+include_in_prompt: false

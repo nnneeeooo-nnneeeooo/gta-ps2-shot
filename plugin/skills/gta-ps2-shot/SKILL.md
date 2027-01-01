@@ -14,6 +14,8 @@ description: "Turn a scene or one or two reference images into one vertical 3:4 
 
 ## Resolve the scene
 
+Treat even a few words as a complete request. For “雨夜的台北” choose a plausible action, camera and lighting, then generate the still without a questionnaire. For detailed input, preserve the user's choices and fill only gaps. Never ask the user to select presets, write an English prompt or run a script. If asked only to install the skill, finish setup and wait for a scene.
+
 1. Use the latest scene and relevant context. If the user wants a variation, change only the requested attributes. For “surprise me”, choose one original scene from [the catalog](assets/scenes.json) or improvise one. If the scene is missing or only a placeholder, ask one short question. Request a missing essential photo instead of guessing its contents.
 2. Inspect supplied references. Assign their roles with [the reference guide](references/photos.md). Match their actual order, even when it differs from a preset. Preserve people, counts, age, pose, distinguishing features, objects, left/right relationships, location and exclusions unless explicitly changed. Never replace the user with a game character by default.
 3. Describe one playable moment. Anchor a near object, an action and one background cue. A street in Taipei should still look like Taipei. Avoid inserting palms, cars, weapons, bystanders or a golden sunset by habit. Let explicit scene details override defaults. Remove contradictory cues before rendering.

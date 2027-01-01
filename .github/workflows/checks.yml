@@ -35,7 +35,11 @@ jobs:
           python tools/studio.py --standalone
       - name: Build distribution archives
         if: matrix.python == '3.11'
-        run: python tools/package.py
+        run: |
+          python tools/package.py
+          cd dist
+          sha256sum gta-ps2-shot-studio.html >> SHA256SUMS
+          sha256sum --check SHA256SUMS
       - name: Keep archives as workflow artifacts
         if: matrix.python == '3.11'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

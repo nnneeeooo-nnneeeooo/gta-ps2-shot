@@ -14,6 +14,7 @@ SKILL = PLUGIN / "skills" / NAME
 FILES = (
     "LICENSE",
     "SKILL.md",
+    "skill.yaml",
     "agents/openai.yaml",
     "assets/classic.txt",
     "assets/options.json",

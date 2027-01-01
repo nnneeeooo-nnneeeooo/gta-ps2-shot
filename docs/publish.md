@@ -1,4 +1,6 @@
-# 將 GTA PS2 Shot 發布到 GitHub
+# GTA PS2 Shot 發布指南
+
+使用者請前往 [v2.0.0 下載頁](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.0.0)，直接複製安裝訊息。以下步驟供維護者在自己的新倉庫重建發行版。已發布的版本請保留原標籤和檔案，後續更新使用新版本號。
 
 建議專案名稱為 `gta-ps2-shot`，說明可使用下方文字。
 
@@ -42,11 +44,12 @@ python tools/studio.py --check
 node tests/studio.mjs
 python tools/package.py
 python tools/studio.py --standalone
+(cd dist && sha256sum gta-ps2-shot-studio.html >> SHA256SUMS && sha256sum --check SHA256SUMS)
 git status --short
 git ls-files
 ```
 
-確認測試通過、工作目錄乾淨、清單含隱藏的 `.agents/plugins/marketplace.json` 和 `.github/workflows/checks.yml`，沒有私人識別資料、金鑰或未授權素材。發行檔在 `dist/`，不會由預設的 `git add .` 加入。
+上方的校驗指令使用 Linux 的 Bash 和 `sha256sum`，也可直接使用 GitHub Actions 的打包產物。確認測試通過、工作目錄乾淨、清單含隱藏的 `.agents/plugins/marketplace.json` 和 `.github/workflows/checks.yml`，沒有私人識別資料、金鑰或未授權素材。發行檔在 `dist/`，不會由預設的 `git add .` 加入。
 
 ## 3. 建立公開倉庫
 
@@ -65,7 +68,7 @@ gh repo view --web
 要讓使用者直接下載精簡版技能或外掛，可在測試通過後執行下方命令。這會公開發布帶有兩個 ZIP、單檔編輯器和校驗碼的版本。
 
 ```sh
-gh release create v2.0.0 dist/gta-ps2-shot-skill-v2.0.0.zip dist/gta-ps2-shot-plugin-v2.0.0.zip dist/SHA256SUMS dist/gta-ps2-shot-studio.html --verify-tag --title "GTA PS2 Shot 2.0.0" --notes "Includes the standalone skill and the packaged plugin. See README for installation."
+gh release create v2.0.0 dist/gta-ps2-shot-skill-v2.0.0.zip dist/gta-ps2-shot-plugin-v2.0.0.zip dist/SHA256SUMS dist/gta-ps2-shot-studio.html --verify-tag --title "GTA PS2 Shot 2.0.0" --notes-file docs/releases/v2.0.0.md
 ```
 
 | 檔案 | 內容 |
@@ -73,7 +76,7 @@ gh release create v2.0.0 dist/gta-ps2-shot-skill-v2.0.0.zip dist/gta-ps2-shot-pl
 | `gta-ps2-shot-skill-v2.0.0.zip` | 一個同名技能資料夾，內有完整指令、模板、設定、範例與腳本。 |
 | `gta-ps2-shot-plugin-v2.0.0.zip` | 根目錄為 `plugin.json`、`LICENSE` 和 `skills/`，供支援此外掛格式的工具使用。 |
 | `gta-ps2-shot-studio.html` | 可離線使用的單檔編輯器，含三張原圖。 |
-| `SHA256SUMS` | 以上兩個檔案的 SHA-256 雜湊值。 |
+| `SHA256SUMS` | 兩個 ZIP 和單檔編輯器的 SHA-256 雜湊值。 |
 
 ## 參考文件
 

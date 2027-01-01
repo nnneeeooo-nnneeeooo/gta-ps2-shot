@@ -1,6 +1,6 @@
 # GTA PS2 Shot
 
-[繁體中文](README.md) · [Install](#install) · [Offline studio](studio.html) · [MIT](LICENSE)
+[繁體中文](README.md) · [Download v2.0.0](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.0.0) · [Install](#install) · [MIT](LICENSE)
 
 Turn a scene or reference photo into **one vertical 3:4 gameplay still** inspired by the PS2 era of *GTA: San Andreas*. Generate an image in a compatible host or export a prompt to use elsewhere.
 
@@ -10,6 +10,22 @@ Turn a scene or reference photo into **one vertical 3:4 gameplay still** inspire
 | [Chase · sunset](examples/short-final.txt) | [Chase · radar only](examples/night-market.txt) | [Portrait · fluorescent](examples/wash-cycle.txt) |
 
 Each image is an actual 1086 × 1448 generation. Click the captions for the exact prompts. The first is the v1 baseline. The other two use v2.
+
+## Paste into Muse or ChatGPT
+
+Copy this message into a chat. If an installation prompt appears, review the source and contents before confirming.
+
+```text
+Install GTA PS2 Shot v2.0.0 from this folder, keep all its files and check that you can find it.
+https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/tree/v2.0.0/plugin/skills/gta-ps2-shot
+If installation is unavailable, tell me and use the skill in this chat instead.
+```
+
+Then try “Use GTA PS2 Shot to draw Taipei on a rainy night.” A short idea, a detailed brief or an attached photo all work.
+
+If the app cannot open GitHub, [download the skill ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-skill-v2.0.0.zip) for an app that accepts skill imports. Saving skills and generating images depend on your account and app. Text-only chats return an image prompt.
+
+[All downloads and examples](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.0.0) · [Plugin ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-plugin-v2.0.0.zip) · [Standalone offline editor](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-studio.html)
 
 ## Try it
 
