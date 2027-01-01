@@ -1,8 +1,16 @@
 # GTA PS2 Shot
 
-[English](README.en.md) · [下載 v2.0.0](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.0.0) · [安裝](#安裝) · [研究筆記](docs/research.md) · [MIT](LICENSE)
+**[下載完整倉庫 ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot.zip)** · [給 AI 助理的安裝說明](INSTALL.md) · [English](README.en.md) · [所有下載](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.1.0) · [MIT](LICENSE)
 
-輸入一句場景，或附上一張照片，生成一張 **3:4 直式 PS2 風格遊戲截圖**。靈感來自《GTA: San Andreas》。可直接生圖，也能只輸出提示詞。
+把下方連結貼給 Muse、ChatGPT 或其他能接收 ZIP 的助理。這個連結直接提供完整倉庫，已整理成一個名叫 `gta-ps2-shot` 的技能資料夾。
+
+```text
+https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot.zip
+```
+
+如果助理只能讀取網頁，可分享 [純文字安裝入口](https://raw.githubusercontent.com/nnneeeooo-nnneeeooo/gta-ps2-shot/main/INSTALL.md)。看到安裝提示時，確認來源後再同意。App 需支援技能匯入和生圖，否則只能在當次對話使用它能讀取的內容，或取得提示詞。
+
+安裝後，說「用 GTA PS2 Shot 畫雨夜的台北」就能開始。也可以描述鏡頭、人物、時間、天氣或附上照片，預設生成一張 **3:4 直式 PS2 風格遊戲截圖**。靈感來自《GTA: San Andreas》。
 
 | 跑道外的海岸公路 | 雨後的夜市巷口 | 洗衣店的最後一枚硬幣 |
 | :---: | :---: | :---: |
@@ -10,22 +18,6 @@
 | [追車 · 黃昏](examples/short-final.txt) | [追車 · 只有小地圖](examples/night-market.txt) | [近景 · 室內日光燈](examples/wash-cycle.txt) |
 
 三張範例均為實際生成的 1086 × 1448 圖片。點圖片看原圖，點下方文字看當次使用的提示詞。第一張保留自 1.0，另兩張使用 2.0。
-
-## 貼給 Muse 或 ChatGPT
-
-複製這段到 App 的對話框。看到安裝提示時，確認來源與內容後再同意。
-
-```text
-請幫我安裝 GTA PS2 Shot v2.0.0，保留整個技能資料夾，裝好後確認能找到它。
-https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/tree/v2.0.0/plugin/skills/gta-ps2-shot
-如果無法永久安裝，請告訴我，並在這次對話中先套用它。
-```
-
-裝好後，直接說「用 GTA PS2 Shot 畫雨夜的台北」就能開始。你也可以寫清楚每個細節，或直接附上照片。
-
-若 App 讀不到 GitHub，可下載 [完整技能 ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-skill-v2.0.0.zip)，交給支援匯入技能的 App。能否儲存技能和直接生圖取決於帳號與 App 功能。只有文字功能時會提供生圖提示詞。
-
-[全部下載與用法](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.0.0) · [外掛 ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-plugin-v2.0.0.zip) · [單檔離線編輯器](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-studio.html)
 
 ## 先試這三句
 
@@ -100,9 +92,10 @@ python tools/studio.py --check
 node tests/studio.mjs
 python tools/package.py
 python tools/studio.py --standalone
+python tools/full_package.py
 ```
 
-前兩行與打包工具只需要 Python。第三行用 Node.js 驗證網頁與命令列的輸出一致。打包結果在 `dist/`，內含技能 ZIP、外掛 ZIP、兩份 ZIP 的校驗碼和內嵌原圖的單檔編輯器。
+第三行需要 Node.js。最後一行從 Git 暫存區讀取倉庫檔案，建立可分享的 `dist/gta-ps2-shot.zip`。在解壓後的資料夾內執行 `python tools/full_package.py --verify` 可離線檢查每個檔案。
 
 [實測與來源](docs/research.md) · [人工驗收](examples/evaluation.md) · [圖片分工](plugin/skills/gta-ps2-shot/references/photos.md) · [貢獻](CONTRIBUTING.md) · [發布](docs/publish.md)
 

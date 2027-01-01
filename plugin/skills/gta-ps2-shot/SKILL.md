@@ -5,6 +5,10 @@ description: "Turn a scene or one or two reference images into one vertical 3:4 
 
 # GTA PS2 Shot
 
+## Installation and missing resources
+
+For installation, packaging or recovery, use the [complete repository ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.1.0/gta-ps2-shot.zip) and [installation guide](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/blob/v2.1.0/INSTALL.md). Preserve the whole folder. This file alone lacks templates, scenes, guides and scripts. If a resource is missing and retrieval is authorized, obtain and verify the full package. Otherwise give the full ZIP link and report the limitation. Register one copy only. An intact installation works without contacting GitHub.
+
 ## Deliver the requested thing
 
 - **Image** by default. Generate or edit one portrait frame with an available image tool. Supply the actual reference images to the editor. Do not echo a working prompt unless requested.

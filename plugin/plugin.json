@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gta-ps2-shot",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Turn a scene into a vertical PS2-era gameplay still or a ready-to-use image prompt.",
   "license": "MIT"
 }

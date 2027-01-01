@@ -37,8 +37,11 @@ jobs:
         if: matrix.python == '3.11'
         run: |
           python tools/package.py
+          python tools/full_package.py
+          python -m zipfile -e dist/gta-ps2-shot.zip "$RUNNER_TEMP/check"
+          python "$RUNNER_TEMP/check/gta-ps2-shot/tools/full_package.py" --verify
           cd dist
-          sha256sum gta-ps2-shot-studio.html >> SHA256SUMS
+          sha256sum gta-ps2-shot.zip gta-ps2-shot-studio.html >> SHA256SUMS
           sha256sum --check SHA256SUMS
       - name: Keep archives as workflow artifacts
         if: matrix.python == '3.11'

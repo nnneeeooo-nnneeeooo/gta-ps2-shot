@@ -1,8 +1,16 @@
 # GTA PS2 Shot
 
-[繁體中文](README.md) · [Download v2.0.0](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.0.0) · [Install](#install) · [MIT](LICENSE)
+**[Download the full repository ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot.zip)** · [Agent installation](INSTALL.md) · [繁體中文](README.md) · [All downloads](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.1.0) · [MIT](LICENSE)
 
-Turn a scene or reference photo into **one vertical 3:4 gameplay still** inspired by the PS2 era of *GTA: San Andreas*. Generate an image in a compatible host or export a prompt to use elsewhere.
+Share this one link with an assistant that accepts archives. It delivers the entire repository as one installable `gta-ps2-shot` folder.
+
+```text
+https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/latest/download/gta-ps2-shot.zip
+```
+
+For agents that read web pages, share the [plain text installation guide](https://raw.githubusercontent.com/nnneeeooo-nnneeeooo/gta-ps2-shot/main/INSTALL.md). Review any installation request in the app. If the host cannot persist a skill, it may still use the material in the current chat. Text-only hosts produce a prompt.
+
+Try “Use GTA PS2 Shot to draw Taipei on a rainy night.” A few words, a detailed brief or a photo can guide **one vertical 3:4 gameplay still** inspired by the PS2 era of *GTA: San Andreas*.
 
 | Short final | Night market | Last token |
 | :---: | :---: | :---: |
@@ -10,22 +18,6 @@ Turn a scene or reference photo into **one vertical 3:4 gameplay still** inspire
 | [Chase · sunset](examples/short-final.txt) | [Chase · radar only](examples/night-market.txt) | [Portrait · fluorescent](examples/wash-cycle.txt) |
 
 Each image is an actual 1086 × 1448 generation. Click the captions for the exact prompts. The first is the v1 baseline. The other two use v2.
-
-## Paste into Muse or ChatGPT
-
-Copy this message into a chat. If an installation prompt appears, review the source and contents before confirming.
-
-```text
-Install GTA PS2 Shot v2.0.0 from this folder, keep all its files and check that you can find it.
-https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/tree/v2.0.0/plugin/skills/gta-ps2-shot
-If installation is unavailable, tell me and use the skill in this chat instead.
-```
-
-Then try “Use GTA PS2 Shot to draw Taipei on a rainy night.” A short idea, a detailed brief or an attached photo all work.
-
-If the app cannot open GitHub, [download the skill ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-skill-v2.0.0.zip) for an app that accepts skill imports. Saving skills and generating images depend on your account and app. Text-only chats return an image prompt.
-
-[All downloads and examples](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/tag/v2.0.0) · [Plugin ZIP](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-plugin-v2.0.0.zip) · [Standalone offline editor](https://github.com/nnneeeooo-nnneeeooo/gta-ps2-shot/releases/download/v2.0.0/gta-ps2-shot-studio.html)
 
 ## Try it
 
@@ -92,8 +84,9 @@ python tools/studio.py --check
 node tests/studio.mjs
 python tools/package.py
 python tools/studio.py --standalone
+python tools/full_package.py
 ```
 
-Only the parity test uses Node.js. The last two commands create a standalone skill, a plugin, SHA256SUMS for both archives and a self-contained studio with embedded images in `dist/`. See [contributing](CONTRIBUTING.md), [source notes](docs/research.md) and [evaluation cases](examples/evaluation.md). Text tests do not guarantee image quality.
+Only the parity test uses Node.js. The package and studio scripts build the small downloads. The final command reads the Git index and creates `dist/gta-ps2-shot.zip`. In the extracted folder run `python tools/full_package.py --verify` to check every file offline. See [contributing](CONTRIBUTING.md), [source notes](docs/research.md) and [evaluation cases](examples/evaluation.md). Text tests do not guarantee image quality.
 
 Independent project under the [MIT license](LICENSE). All example images are AI generations. No extracted game assets are included. This project has no affiliation with Rockstar Games, Take-Two Interactive or Sony Interactive Entertainment. All trademarks belong to their respective owners.
